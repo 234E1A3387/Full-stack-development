@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media Query</title>
+
+    <style>
+        body {
+            background-color: lightyellow;
+            text-align: center;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        .box {
+            width: 300px;
+            height: 150px;
+            background-color: lightblue;
+            margin: auto;
+            padding: 20px;
+        }
+
+        /* Media Query */
+        @media (max-width: 600px) {
+            body {
+                background-color: lightgray;
+            }
+
+            h1 {
+                color: red;
+            }
+
+            .box {
+                width: 200px;
+                background-color: pink;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Media Query Example</h1>
+
+<div class="box">
+    Resize the browser window
+</div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Beauty Parlour Advanced Bill</title>
+</head>
+<body>
+
+<h2> Nihira's Beauty Parlour </h2>
+
+<script>
+
+function beautyParlour() {
+
+    let name = prompt("Enter Customer Name:");
+
+    let service = parseInt(prompt(
+        "Select Service:\n" +
+        "1. Hair Cut - 500\n" +
+        "2. Facial - 1000\n" +
+        "3. Manicure - 700\n" +
+        "4. Pedicure - 800\n" +
+        "5. Threading - 200\n" +
+        "6. Hair Spa - 1500\n" +
+        "7. Bridal Makeup - 5000"
+    ));
+
+    let quantity = parseInt(prompt("Enter Quantity:"));
+
+    let amount = 0;
+    let serviceName = "";
+
+    switch(service) {
+
+        case 1:
+            amount = 500;
+            serviceName = "Hair Cut";
+            break;
+
+        case 2:
+            amount = 1000;
+            serviceName = "Facial";
+            break;
+
+        case 3:
+            amount = 700;
+            serviceName = "Manicure";
+            break;
+
+        case 4:
+            amount = 800;
+            serviceName = "Pedicure";
+            break;
+
+        case 5:
+            amount = 200;
+            serviceName = "Threading";
+            break;
+
+        case 6:
+            amount = 1500;
+            serviceName = "Hair Spa";
+            break;
+
+        case 7:
+            amount = 5000;
+            serviceName = "Bridal Makeup";
+            break;
+
+        default:
+            alert("Invalid Service Selected!");
+            return;
+    }
+
+    let subtotal = amount * quantity;
+    let gst = subtotal * 0.18;
+    let discount = 0;
+
+    // Discount if bill above 3000
+    if (subtotal > 3000) {
+        discount = subtotal * 0.10;  // 10% discount
+    }
+
+    let total = subtotal + gst - discount;
+
+    document.write("<h3> Beauty Parlour Bill </h3>");
+    document.write("Customer Name: " + name + "<br>");
+    document.write("Service: " + serviceName + "<br>");
+    document.write("Quantity: " + quantity + "<br>");
+    document.write("Subtotal: ₹" + subtotal + "<br>");
+    document.write("GST (18%): ₹" + gst + "<br>");
+    document.write("Discount: ₹" + discount + "<br>");
+    document.write("<b>Total Amount: ₹" + total + "</b>");
+}
+
+beautyParlour();
+
+</script>
+
+</body>
+</html>

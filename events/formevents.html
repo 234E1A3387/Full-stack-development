@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Events Example</title>
+</head>
+<body>
+
+<h3>Form Events Example</h3>
+
+<form onsubmit="submitForm()" onreset="resetForm()">
+
+    Name: 
+    <input type="text" 
+           onfocus="focusField()" 
+           onblur="blurField()" 
+           id="name"><br><br>
+
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset">
+</form>
+
+<p id="msg"></p>
+
+<script>
+function submitForm() {
+    alert("Form Submitted!");
+}
+
+function resetForm() {
+    alert("Form Reset!");
+}
+
+function focusField() {
+    document.getElementById("msg").innerHTML = "Input Field Focused";
+}
+
+function blurField() {
+    document.getElementById("msg").innerHTML = "Input Field Lost Focus";
+}
+</script>
+
+</body>
+</html>

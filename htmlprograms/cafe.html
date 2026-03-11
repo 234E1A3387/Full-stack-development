@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cafe Billing System</title>
+</head>
+<body>
+
+<h2> Welcome to Krishna Cafe </h2>
+
+<script>
+
+function cafeBilling() {
+
+    let customer = prompt("Enter Customer Name:");
+
+    let item = parseInt(prompt(
+        "Select Item:\n" +
+        "1. Coffee - 120\n" +
+        "2. Tea - 80\n" +
+        "3. Sandwich - 150\n" +
+        "4. Burger - 200\n" +
+        "5. Pizza - 350\n" +
+        "6. Pasta - 250\n" +
+        "7. Cake - 180"
+    ));
+
+    let quantity = parseInt(prompt("Enter Quantity:"));
+
+    let price = 0;
+    let itemName = "";
+
+    switch(item) {
+
+        case 1:
+            price = 120;
+            itemName = "Coffee";
+            break;
+
+        case 2:
+            price = 80;
+            itemName = "Tea";
+            break;
+
+        case 3:
+            price = 150;
+            itemName = "Sandwich";
+            break;
+
+        case 4:
+            price = 200;
+            itemName = "Burger";
+            break;
+
+        case 5:
+            price = 350;
+            itemName = "Pizza";
+            break;
+
+        case 6:
+            price = 250;
+            itemName = "Pasta";
+            break;
+
+        case 7:
+            price = 180;
+            itemName = "Cake";
+            break;
+
+        default:
+            alert("Invalid Item Selected!");
+            return;
+    }
+
+    let subtotal = price * quantity;
+    let gst = subtotal * 0.05;   // 5% GST
+    let discount = 0;
+
+    // 10% discount if bill above 1000
+    if (subtotal > 1000) {
+        discount = subtotal * 0.10;
+    }
+
+    let total = subtotal + gst - discount;
+
+    document.write("<h3> krishna Cafe Bill </h3>");
+    document.write("Customer Name: " + customer + "<br>");
+    document.write("Item: " + itemName + "<br>");
+    document.write("Quantity: " + quantity + "<br>");
+    document.write("Subtotal: ₹" + subtotal + "<br>");
+    document.write("GST (5%): ₹" + gst + "<br>");
+    document.write("Discount: ₹" + discount + "<br>");
+    document.write("<b>Total Amount: ₹" + total + "</b>");
+}
+
+cafeBilling();
+
+</script>
+
+</body>
+</html>

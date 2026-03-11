@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Event Example</title>
+</head>
+<body>
+
+<h3>Press Any Key</h3>
+
+<input type="text" onkeydown="showKey(event)" placeholder="Type here">
+
+<p id="output"></p>
+
+<script>
+function showKey(event) {
+    document.getElementById("output").innerHTML =
+        "You pressed: " + event.key;
+}
+</script>
+
+</body>
+</html>

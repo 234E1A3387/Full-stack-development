@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rahini Reddy Scientific Calculator</title>
+<style>
+body{font-family:Arial;background:#f2f4f7;margin:0}
+header{background:#6a1b9a;color:#fff;padding:20px;text-align:center}
+.calculator{max-width:420px;margin:30px auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 12px rgba(0,0,0,.2)}
+.display{width:100%;height:55px;font-size:22px;text-align:right;padding:10px;margin-bottom:15px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{padding:14px;font-size:16px;border:none;border-radius:8px;cursor:pointer;background:#e0e0e0}
+.operator{background:#ffd54f}
+.equal{background:#6a1b9a;color:#fff;grid-column:span 2}
+.clear{background:#ef5350;color:#fff;grid-column:span 2}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Rahini Reddy Scientific Calculator</h1>
+<p>Basic + Scientific Operations</p>
+</header>
+
+<div class="calculator">
+<input type="text" class="display" value="0" disabled>
+
+<div class="buttons">
+<button class="clear">C</button>
+<button onclick="append('(')">(</button>
+<button onclick="append(')')">)</button>
+<button class="operator" onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button class="operator" onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button class="operator" onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button class="operator" onclick="append('+')">+</button>
+
+<button onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button onclick="scientific('sin')">sin</button>
+<button onclick="scientific('cos')">cos</button>
+<button onclick="scientific('tan')">tan</button>
+<button onclick="scientific('sqrt')">√</button>
+
+<button onclick="scientific('log')">log</button>
+<button onclick="scientific('pow')">x²</button>
+<button onclick="append(Math.PI)">π</button>
+</div>
+</div>
+
+<script>
+let display = document.querySelector('.display');
+let input = "";
+
+function updateDisplay(val){
+  display.value = val;
+}
+
+function append(val){
+  input += val;
+  updateDisplay(input);
+}
+
+function clearAll(){
+  input = "";
+  updateDisplay("0");
+}
+
+function calculate(){
+  try{
+    let result = eval(input);
+    input = result.toString();
+    updateDisplay(input);
+  }catch(e){
+    updateDisplay("Error");
+    input = "";
+  }
+}
+
+function scientific(type){
+  if(input === ""){
+    updateDisplay("Enter number");
+    return;
+  }
+
+  let num = parseFloat(input);
+  if(isNaN(num)){
+    updateDisplay("Invalid");
+    input = "";
+    return;
+  }
+
+  let result;
+  let rad = num * Math.PI / 180; // degrees to radians
+
+  switch(type){
+    case 'sin': result = Math.sin(rad); break;
+    case 'cos': result = Math.cos(rad); break;
+    case 'tan': result = Math.tan(rad); break;
+    case 'sqrt': result = Math.sqrt(num); break;
+    case 'log': result = Math.log10(num); break;
+    case 'pow': result = Math.pow(num, 2); break;
+  }
+
+  input = result.toString();
+  updateDisplay(input);
+}
+</script>
+
+</body>
+</html>
